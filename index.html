@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Makes it size correctly on phones and behave like a full-screen app -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Leah's Memory Match</title>
+
+  <!-- These tell the iPhone to treat this like a real app when added to the home screen -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Leah's Game" />
+  <meta name="theme-color" content="#f3eefe" />
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- THEME / SET SCREEN -->
+  <section id="theme-screen" class="screen">
+    <button id="sound-toggle" class="icon-btn sound-toggle" aria-label="Toggle sound">🔊</button>
+    <div class="stack">
+      <h1 class="title">Leah's<br />Memory Match</h1>
+      <p class="subtitle">Pick a set of cards</p>
+      <div id="theme-list" class="theme-list">
+        <!-- theme cards are added here by the game -->
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFFICULTY SCREEN -->
+  <section id="level-screen" class="screen hidden">
+    <button id="level-back" class="icon-btn back" aria-label="Back">‹</button>
+    <div class="stack">
+      <h2 class="title small" id="level-heading">Choose a level</h2>
+      <p class="subtitle" id="level-theme-label"></p>
+      <div class="level-buttons">
+        <button class="pill level-btn" data-level="easy"><span class="pill-emoji">🙂</span> Easy <span class="muted">· 6 pairs</span></button>
+        <button class="pill level-btn" data-level="medium"><span class="pill-emoji">🌼</span> Medium <span class="muted">· 8 pairs</span></button>
+        <button class="pill level-btn" data-level="hard"><span class="pill-emoji">✨</span> Hard <span class="muted">· 10 pairs</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME SCREEN -->
+  <section id="game-screen" class="screen hidden">
+    <header class="game-header">
+      <button id="back-btn" class="icon-btn" aria-label="Back to start">‹</button>
+      <div class="stat"><span class="stat-label">Moves</span><span id="moves">0</span></div>
+      <div class="stat"><span class="stat-label">Matches</span><span id="matches">0</span></div>
+      <button id="restart-btn" class="icon-btn" aria-label="Restart">↻</button>
+    </header>
+    <div id="board" class="board"></div>
+  </section>
+
+  <!-- WIN SCREEN -->
+  <section id="win-screen" class="screen hidden">
+    <div class="win-card">
+      <div class="win-emoji">🎉</div>
+      <h2 class="win-title">You did it!</h2>
+      <p id="win-stats" class="win-stats"></p>
+      <button id="play-again-btn" class="pill primary">Play Again</button>
+    </div>
+    <canvas id="confetti"></canvas>
+  </section>
+
+  <script src="photos.js"></script>
+  <script src="game.js"></script>
+  <script>
+    // Register the service worker so the game works offline once loaded.
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

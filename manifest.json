@@ -1,0 +1,16 @@
+{
+  "name": "Leah's Memory Match",
+  "short_name": "Leah's Game",
+  "description": "A friendly memory matching game.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#6c63ff",
+  "theme_color": "#6c63ff",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
